@@ -1,0 +1,148 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\geometry{margin=2.0cm}
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, citecolor=blue!60!black, urlcolor=blue!60!black}
+
+\title{\textbf{Depolarization-Free ICRF Spectral Windows, 1.5D Radial Transport, and POPCON Operational Space of a Compact HTS Tokamak with Tritium-Lean Spin-Polarized D--T Fuel}}
+\author{Arnaud Mercier\\
+\small Independent Researcher, Nantes, France}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Steady-state power-plant extrapolation of compact high-temperature superconducting (HTS REBCO) tokamaks (SPARC-class geometry: $R_0 = 1.85\text{ m}$, $a = 0.57\text{ m}$, $\kappa = 1.75$) faces three coupled plasma-engineering bottlenecks: inboard magnet stress and $20\text{ K}$ cryogenic neutron heating at $B_0 > 12\text{ T}$, 3D tritium breeding ceilings ($\Lambda_{\mathrm{TBR,3D}} \in [1.11, 1.16]$ with $15\text{--}25\%$ port openings) versus unpolarized 50/50 fuel requirements ($\Lambda_{\mathrm{TBR,min}} > 1.21$), and potential radio-frequency (ICRF) depolarization of spin-polarized nuclei. We present a coupled 0D/1.5D analytical and numerical study combining vectorially spin-polarized, tritium-lean D--T fuel ($x_T = 0.27$, $P_{\mathrm{inj}} = 0.92$) with a low-recycling liquid-lithium divertor ($R_{\mathrm{rec}} = 0.30$). First, exact CODATA nuclear Larmor frequencies ($f_{L,D}/B = 6.5359\text{ MHz/T}$, $f_{L,T}/B = 45.4148\text{ MHz/T}$) establish a Larmor-free spectral window $f_{\mathrm{RF}} \in (106.0, 389.5)\text{ MHz}$ across the full plasma cross-section at $B_0 = 11.22\text{ T}$. Evaluating flux-surface-averaged Froissart--Stora crossings ($|dR/dt|_{\mathrm{res}} = \omega_b\sqrt{r^2 - x_{\mathrm{res}}^2}$), cold-plasma Stix polarization ($|B_{1,+}/B_{1,-}| = 0.183$), and Redfield off-resonant relaxation at an upper-bound near-field amplitude $B_{1,+} = 0.55\text{ mT}$ shows that fundamental $1\Omega_D$ heating ($85.6\text{ MHz}$) depolarizes the core in $\tau_{\mathrm{res},D} = 0.21\text{ s}$ ($0.18\,\tau_p^*$), whereas $^3\mathrm{He}$ minority / $2\Omega_T$ heating at $114.3\text{ MHz}$ yields conservative lower bounds $\tau_{\mathrm{safe},D} = 49.3\text{ s}$ ($43\,\tau_p^*$, rising to $\sim 5.4\times 10^3\text{ s}$ under pure collisional broadening $\nu_{ii,D} = 316.0\text{ s}^{-1}$) and $\tau_{\mathrm{safe},T} = 141.3\text{ s}$. Second, solving exact cylindrical 1.5D steady-state advective-diffusive transport at $\langle n_e \rangle = 4.50\times 10^{20}\text{ m}^{-3}$ ($f_G = 0.55 \le 0.65$, $\langle T \rangle = 8.4\text{ keV}$, $T_e = T_i$) demonstrates that low-recycling liquid lithium ($R_{\mathrm{rec}} = 0.30$) maintains a reactivity-weighted enhancement $\langle\mathcal{F}_{\mathrm{spin}}\rangle_{\mathrm{1.5D}} = 1.251\times$ ($P_{\mathrm{eff}} = 70.9\%$), versus $1.043\times$ for a tungsten wall ($R_{\mathrm{rec}} = 0.88$). Third, POPCON analysis identifies a thermally stable H-mode point ($\partial P_{\mathrm{net}}/\partial T = +9.68\text{ MW/keV} > 0$, $P_{\mathrm{trans}}/P_{\mathrm{LH}} = 1.81$, $\beta_N = 1.81 < 2.8$, $q_* = 2.38$) delivering $P_{\mathrm{fus}} = 290.7\text{ MW}$, $P_{\mathrm{aux}} = 24.9\text{ MW}$, $Q_{\mathrm{plasma}} = 11.7$, and net engineering gain $Q_{\mathrm{eng}} = 2.76$, while lowering the minimum self-sufficient breeding ratio from $\Lambda_{\mathrm{TBR,min}} = 1.212$ to $1.119$ (including dissolved liquid-lithium inventory $I_{\mathrm{Li}} = 0.15\text{ kg}$). Model limitations and a 3D validation roadmap (TORIC/AORSA, TRANSP/ASTRA, OpenMC) are explicitly outlined.
+\end{abstract}
+
+\section{Introduction and Coupled Problem Formulation}
+Thermonuclear fusion power density scales approximately as $p_{\mathrm{fus}} \propto \beta^2 B_0^4$ in the $8\text{--}15\text{ keV}$ range~\cite{bosch1992}, allowing high-field REBCO superconducting magnets (SPARC-class reference geometry: $R_0 = 1.85\text{ m}$, $a = 0.57\text{ m}$, $\kappa = 1.75$~\cite{creely2020}) to reduce plasma volume by $\sim 40\times$ relative to $\mathrm{Nb}_3\mathrm{Sn}$ tokamaks~\cite{sorbom2015}. However, extrapolating from a pulsed demonstrator ($\sim 140\text{ MW}$) to a steady-state power plant ($\sim 290\text{ MW}$) introduces three tightly coupled constraints:
+\begin{enumerate}
+\item \textbf{Inboard magnet stress and $20\text{ K}$ cryogenic neutron load:} Operating at $B_0 = 12.2\text{ T}$ produces $59.2\text{ MPa}$ of magnetic pressure and restricts radial space for inboard neutron shielding, while $20\text{ K}$ cryogenic heat removal requires $45\text{--}70\text{ W}_{\mathrm{elec}}/\text{W}_{\mathrm{th}}$.
+\item \textbf{3D tritium self-sufficiency ceiling:} Realistic 3D breeding blankets with $15\text{--}25\%$ port penetrations typically achieve $\Lambda_{\mathrm{TBR,3D}} \in [1.11, 1.16]$~\cite{sorbom2015,abdou2021}, whereas unpolarized 50/50 D--T fuel cycles at $f_{\mathrm{burn}} = 1.50\%$ and $\eta_{\mathrm{exh}} = 99.70\%$ require $\Lambda_{\mathrm{TBR,min}} > 1.21$.
+\item \textbf{Survival of nuclear spin polarization under ICRF heating and edge recycling:} Vectorial D--T spin alignment ($P_D, P_T$ parallel to $\mathbf{B}_0$, zero tensor alignment $P_{zz} = 0$) enhances reactivity by $\mathcal{F}_{\mathrm{spin}} = 1 + \frac{1}{2}P_D P_T \le 1.50$ ($\mathcal{F}_{\mathrm{spin,0D}} = 1.423$ at $P_{\mathrm{inj}} = 0.92$)~\cite{kulsrud1982,baylor2023}, but requires avoiding RF-driven nuclear Larmor spin-flips and suppressing edge dilution from unpolarized wall-recycled neutrals.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Comparison between the SPARC-class pulsed baseline~\cite{creely2020} and the proposed steady-state spin-polarized tritium-lean compact HTS tokamak operating point.}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Design Parameter & Symbol & SPARC Baseline & Proposed Regime & Physical Gain / Impact \\
+\midrule
+Toroidal geometry & $R_0 / a / \kappa$ & $1.85 / 0.57 / 1.75$ & $1.85 / 0.57 / 1.75$ & Plasma volume $V = 20.76\text{ m}^3$ \\
+On-axis toroidal field & $B_0$ & $12.20\text{ T}$ & $11.22\text{ T}$ & Magnetic pressure $-15.4\%$ ($+15\text{ cm}$ shield) \\
+Tritium fuel fraction & $x_T$ & $0.50$ ($50\%\text{ T}$) & $0.27$ ($27\%\text{ T}$) & Loop inventory $I_0+I_{\mathrm{Li}}$: $1.50 \to 0.80\text{ kg}$ \\
+HFS vector polarization & $P_{\mathrm{inj}}$ & $0.00$ & $0.92$ ($\mathcal{F}_{\mathrm{0D}}=1.423$) & $\langle\mathcal{F}_{\mathrm{spin}}\rangle_{\mathrm{1.5D}}=1.251\times$ ($P_{\mathrm{eff}}=70.9\%$) \\
+ICRF heating frequency & $f_{\mathrm{RF}}$ & $120\text{ MHz}$ & $114.3\text{ MHz}$ ($^3\mathrm{He}/2\Omega_T$) & $\tau_{\mathrm{safe},D} \ge 49.3\text{ s}$ ($43\,\tau_p^*$) vs.\ $0.21\text{ s}$ \\
+Wall recycling / divertor & $R_{\mathrm{rec}}$ & $0.88$ (W wall) & $0.30$ (Liquid-Li CPS) & Prevents edge neutral spin dilution \\
+Fusion power / Eng.\ gain & $P_{\mathrm{fus}} / Q_{\mathrm{eng}}$ & $\sim 140\text{ MW}$ (pulsed) & $290.7\text{ MW}$ / $2.76$ & Higher $n_e$, purity \& spin gain \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Depolarization-Free ICRF Spectral Windows and Froissart--Stora Dynamics}
+\subsection{Nuclear Larmor Precession vs.\ Ion Cyclotron Harmonics}
+Across the radial midplane $R \in [R_{\mathrm{HFS}}, R_{\mathrm{LFS}}] = [1.28, 2.42]\text{ m}$, the vacuum toroidal field $B(R) = B_0 R_0 / R$ spans $[8.58, 16.22]\text{ T}$ at $B_0 = 11.22\text{ T}$. The nuclear Larmor precession frequency is
+\begin{equation}
+f_L(R) = \frac{\gamma B(R)}{2\pi} = \frac{g \mu_N}{h} B(R).
+\label{eq:larmor}
+\end{equation}
+Using CODATA nuclear magnetic moments ($\mu_D = +0.857438\,\mu_N$, $I_D = 1$; $\mu_T = +2.978962\,\mu_N$, $I_T = 1/2$), the spin-flip forbidden bands across the plasma volume are $[56.1, 106.0]\text{ MHz}$ for D ($6.5359\text{ MHz/T}$) and $[389.5, 736.5]\text{ MHz}$ for T ($45.4148\text{ MHz/T}$). Consequently, $f_{\mathrm{RF}} \in (106.0, 389.5)\text{ MHz}$ contains no fundamental D or T nuclear spin resonances anywhere in the plasma (Fig.~\ref{fig:icrf}a). On-axis $2\Omega_T$ / $^3\mathrm{He}$ minority ($1.0\%$ $^3\mathrm{He}$) heating at $f_{\mathrm{RF}} = 114.3\text{ MHz}$ maintains detunings $\Delta f_D \ge 8.3\text{ MHz}$ and $\Delta f_T \ge 275.2\text{ MHz}$. The peripheral $1\Omega_D / 1\Omega_{^4\mathrm{He}}$ orbital layer ($B = 14.99\text{ T}$) lies on the high-field side at $R = 1.385\text{ m}$ ($\rho = 0.816$), behind the central absorption layer from an LFS antenna, where $f_{L,D} = 98.0\text{ MHz}$ remains well detuned from the carrier.
+
+\subsection{Co-Rotating Amplitude \texorpdfstring{$B_{1,+}$}{B1+}, Froissart--Stora Averaging, and Redfield Relaxation}
+Only the left-hand circular co-rotating magnetic component $B_{1,+}$ drives $\Delta m = \pm 1$ transitions with exact Rabi frequency $\Omega_{\mathrm{Rabi}} = \gamma B_{1,+}$. From the fast-wave Poynting flux $S = P_{\mathrm{RF}}/A_{\mathrm{eff}} \approx (|B_{\mathrm{wave}}|^2/2\mu_0)v_A$ ($v_A = 7.70\times 10^6\text{ m/s}$ at $\langle n_e \rangle = 4.50\times 10^{20}\text{ m}^{-3}$) and cold-plasma majority Stix polarization $|B_{1,+}|/|B_{1,-}| = |R/L| = |(n_\perp^2 - R)/(n_\perp^2 - L)| = 0.183$ ($B_{1,+}/|B_{\mathrm{wave}}| = 0.180$), a core beam area $A_{\mathrm{eff}} = 2.5\text{ m}^2$ yields $B_{1,+} \in [0.21, 0.32]\text{ mT}$ for $10\text{--}24.9\text{ MW}$, while tighter near-field antenna focusing ($A_{\mathrm{eff}} \approx 0.87\text{ m}^2$) reaches $B_{1,+} = 0.55\text{ mT}$. Moreover, in the far-field core ($k_\perp = 93.4\text{ m}^{-1} \gg k_\parallel \approx 10\text{ m}^{-1}$), Faraday's law further attenuates the transverse wave magnetic component by $|B_\perp|/|B_z| = (k_\parallel/k_\perp)\sqrt{1 + (D/S)^2} \approx 0.19$. Adopting $B_{1,+} = 0.55\text{ mT}$ across the cross-section therefore establishes a strict upper bound on RF-induced depolarization. Comparing against the effective fuel residence time $\tau_p^* = \tau_p/(1 - R_{\mathrm{rec}}) = 1.16\text{ s}$ ($\tau_p = 0.81\text{ s}$):
+\begin{equation}
+\Gamma_{\mathrm{res}} = \big\langle f_{\mathrm{cross}}\,\Delta P(r) \big\rangle_S, \qquad \Gamma_{1,\mathrm{RF}} = \left(\frac{\Omega_{\mathrm{Rabi}}}{\Delta\omega_{\min}}\right)^2 (\nu_{ii} + \omega_b) + \frac{1}{4}\gamma^2 S_{B_+}^{\mathrm{noise}}(f_L).
+\label{eq:depol}
+\end{equation}
+By Majorana's theorem, vector polarization $P_z = \langle I_z \rangle/I$ for both $I=1$ (D) and $I=1/2$ (T) obeys the Froissart--Stora crossing loss $\Delta P(r) = 2[1 - \exp(-\pi\Omega_{\mathrm{Rabi}}^2 / 2\alpha_{\mathrm{sweep}}(r))]$~\cite{froissart1960}. For resonant $1\Omega_D$ ($85.6\text{ MHz}$, $R_{\mathrm{res}} = 1.585\text{ m}$), integrating over $r \in (x_{\mathrm{res}}, a]$ with $|dR/dt|_{\mathrm{res}} = \omega_b\sqrt{r^2 - x_{\mathrm{res}}^2}$ gives $\tau_{\mathrm{res},D} = 0.21\text{ s}$ ($0.18\,\tau_p^*$) at $B_{1,+} = 0.55\text{ mT}$. Conversely, at $114.3\text{ MHz}$, Redfield off-resonant relaxation combining the conservative transit-broadened linewidth $\Gamma_{\mathrm{eff}} = \nu_{ii} + \omega_b$ (exact NRL/Braginskii $\nu_{ii,D} = 316.0\text{ s}^{-1}$ at $n_i = 4.23\times 10^{20}\text{ m}^{-3}$, $T_i = 8.4\text{ keV}$, $\ln\Lambda = 17$), transmitter phase noise ($-120\text{ dBc/Hz}$), and the 4th harmonic ($457.2\text{ MHz}$, filtered to $-55\text{ dBc}$) yields conservative lower bounds $\tau_{\mathrm{safe},D} = 49.3\text{ s}$ ($43\,\tau_p^*$) and $\tau_{\mathrm{safe},T} = 141.3\text{ s}$ (Fig.~\ref{fig:icrf}b). Under pure stochastic collisional broadening ($\nu_{ii,D}$ alone) plus phase noise, $\tau_{\mathrm{safe},D}$ increases to $\sim 5.4\times 10^3\text{ s}$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig1_icrf_spin_windows.png}
+\caption{(a) Radial nuclear Larmor ($f_{L,D}, f_{L,T}$) and ICRF cyclotron harmonic profiles at $B_0 = 11.22\text{ T}$. (b) Flux-averaged Froissart--Stora ($85.6\text{ MHz}$) and Redfield off-resonant ($114.3\text{ MHz}$) depolarization times versus co-rotating circular amplitude $B_{1,+}$ compared to $\tau_p^* = 1.16\text{ s}$.}
+\label{fig:icrf}
+\end{figure}
+
+\section{Dimensionally Exact 1.5D Radial Transport and Edge Wall Recycling}
+In cylindrical minor-radius coordinates $\rho = r/a \in (0, 1]$, steady-state species density $n_s(\rho)$ and vectorially polarized density $n_{\mathrm{pol},s}(\rho) = n_s(\rho)P_s(\rho)$ obey the exact radial conservation laws:
+\begin{equation}
+\frac{1}{\rho}\frac{d}{d\rho}\big[\rho\,\Gamma_s(\rho)\big] = a\big[S_{\mathrm{pel}}(\rho) + S_{\mathrm{rec}}(\rho)\big], \qquad \frac{1}{\rho}\frac{d}{d\rho}\big[\rho\,\Gamma_{\mathrm{pol},s}(\rho)\big] = a\big[S_{\mathrm{pel}}(\rho) P_{\mathrm{inj}} - \nu_{\mathrm{depol},s}\,n_{\mathrm{pol},s}(\rho)\big],
+\label{eq:15d}
+\end{equation}
+with diffusive-convective fluxes $\Gamma = -(D/a)(dn/d\rho) + V n$. We prescribe representative H-mode core-to-pedestal transport coefficients $D(\rho) = (0.1385 + 0.2924\,\rho^2)[1 - 0.85\exp(-(\rho - 0.94)^2 / 0.04^2)]\text{ m}^2/\text{s}$ and inward pinch $V(\rho) = -0.1385\,\rho(1 - 0.65\,\rho^2)\text{ m/s}$, HFS pellet deposition ($\rho_{\mathrm{dep}} = 0.35$, $P_{\mathrm{inj}} = 0.92$), self-similar pedestal density $n_{\mathrm{edge}}/\langle n_e \rangle = 0.670$, intrinsic depolarization rates $\nu_{\mathrm{depol},D} = 0.05\text{ s}^{-1}$ and $\nu_{\mathrm{depol},T} = 0.09\text{ s}^{-1}$, and unpolarized edge recycling ($P_{\mathrm{wall}} = 0$).
+
+At the unified operating point ($\langle n_e \rangle = 4.50\times 10^{20}\text{ m}^{-3}$, $f_G = 0.55$, $\langle T \rangle = 8.4\text{ keV}$, $T_i(0) = 13.4\text{ keV}$), the electron--ion thermal equilibration time is $\tau_{\mathrm{eq}} = 71.4\text{ ms} \ll \tau_E = 0.45\text{ s}$, ensuring $T_e = T_i = T$. Plasma quasineutrality and $Z_{\mathrm{eff}} = 1.250$ are satisfied simultaneously by $f_{DT} = 0.94$, $1.0\%$ $^3\mathrm{He}$ minority, $1.0\%$ $^4\mathrm{He}$ ash, $0.29\%$ Li, and $0.063\%$ Ar radiator ($\sum Z_j f_j = 1.000$, $\sum Z_j^2 f_j = 1.250$, $n_i/n_e = 0.964$, giving $W_{\mathrm{th}} = 2.945\,\langle n_e T \rangle V$ and $p_{\mathrm{tot}} = 1.964\,\langle n_e T \rangle$). A high-recycling tungsten wall ($R_{\mathrm{rec}} = 0.88$) dilutes core polarization to $P_D(0) = 0.343$, reducing $\langle\mathcal{F}_{\mathrm{spin}}\rangle_{\mathrm{1.5D}}$ to $1.043\times$ ($P_{\mathrm{fus}} = 229.2\text{ MW}$). In contrast, a low-recycling liquid-lithium divertor ($R_{\mathrm{rec}} = 0.30$~\cite{majeski2006,mirnov2006}) preserves $P_D(0) = 0.741$, $P_T(0) = 0.721$, and $\langle\mathcal{F}_{\mathrm{spin}}\rangle_{\mathrm{1.5D}} = 1.251\times$ ($P_{\mathrm{eff}} = 70.9\%$, $\tau_p^* = 1.16\text{ s}$), yielding $P_{\mathrm{fus}} = 290.7\text{ MW}$ with exact 1.5D peaking factors $C_{\mathrm{prof}} = 1.575$ (fusion) and $C_{\mathrm{brem}} = 1.072$ (Bremsstrahlung, $P_{\mathrm{brem}} = 8.73\text{ MW}$, Fig.~\ref{fig:15d}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig2_15d_polarization_profiles.png}
+\caption{(a) 1.5D steady-state vector polarization profiles $P_D(\rho), P_T(\rho)$ for liquid-Li ($R_{\mathrm{rec}} = 0.30$) versus W wall ($R_{\mathrm{rec}} = 0.88$). (b) Net reactivity-weighted spin enhancement and 1.5D fusion power vs.\ $R_{\mathrm{rec}}$.}
+\label{fig:15d}
+\end{figure}
+
+\section{POPCON Operational Space, Sensitivity, and Tritium Closure}
+Using $C_{\mathrm{prof}} = 1.575$, $C_{\mathrm{brem}} = 1.072$, $Z_{\mathrm{eff}} = 1.250$, and IPB98(y,2) transport scaling ($H_{98} = 1.14$, $I_p = 8.4\text{ MA}$, $q_* = 2.38$, $M_{\mathrm{eff}} = 2.27\text{ amu}$), the net engineering gain in the driven sub-ignited domain ($P_{\mathrm{aux}} > 0$) is
+\begin{equation}
+Q_{\mathrm{eng}} = \frac{\eta_{\mathrm{th}}\big[P_{\mathrm{fus}}(0.80\,M_n + 0.20) + P_{\mathrm{aux}}\big]}{P_{\mathrm{aux}}/\eta_{\mathrm{RF}} + f_{\mathrm{aux}} P_{\mathrm{fus}}}, \qquad P_{\mathrm{aux}}(P_{\mathrm{eff}}) = P_{\mathrm{loss}}(\langle n_e \rangle, \langle T \rangle) - f_\alpha P_{\mathrm{fus}}(P_{\mathrm{eff}}),
+\label{eq:qeng}
+\end{equation}
+with $\eta_{\mathrm{RF}} = 0.55$, $M_n = 1.18$, $\eta_{\mathrm{th}} = 0.44$, and $f_{\mathrm{aux}} = 0.040$ ($11.6\text{ MW}_{\mathrm{elec}}$, explicitly including $1.20\text{ MW}_{\mathrm{elec}}$ of $20\text{ K}$ neutron cryogenic pumping for $P_{\mathrm{nuc,20K}} \approx 20\text{ kW}$ behind the $+15\text{ cm}$ inboard shield). At $\langle n_e \rangle = 4.50\times 10^{20}\text{ m}^{-3}$ ($f_G = 0.55 < 0.65$) and $\langle T \rangle = 8.4\text{ keV}$, the operating point is thermally stable ($\partial P_{\mathrm{net}}/\partial T = +9.68\text{ MW/keV} > 0$, $\beta = 2.37\%$, $\beta_N = 1.81 < 2.8$) and sits well above the Martin H-mode threshold ($P_{\mathrm{trans}} = 74.35\text{ MW}$ vs.\ $P_{\mathrm{LH}} = 41.1\text{ MW}$), with total energy confinement time $\tau_E = 0.45\text{ s}$ ($\tau_E^{\mathrm{IPB98}} = 0.50\text{ s}$), average neutron wall loading $\Gamma_n = 3.92\text{ MW/m}^2$, $P_{\mathrm{fus}} = 290.7\text{ MW}$, $P_{\mathrm{aux}} = 24.9\text{ MW}$, $Q_{\mathrm{plasma}} = 11.7$, and $Q_{\mathrm{eng}} = 2.76$ (Fig.~\ref{fig:popcon}). Under self-consistent $P_{\mathrm{aux}}(P_{\mathrm{eff}})$ closure, $Q_{\mathrm{eng}}(0) = 1.75$, while $Q_{\mathrm{eng}} \ge 2.0$ and $Q_{\mathrm{eng}} \ge 2.5$ require $P_{\mathrm{eff}} \ge 38.8\%$ and $63.0\%$, respectively (Fig.~\ref{fig:sens}a), providing a $7.9$ percentage-point depolarization margin below the nominal $70.9\%$.
+
+At $P_{\mathrm{fus}} = 290.7\text{ MW}$, the tritium burn rate is $\dot{m}_{\mathrm{burn}} = 16.30\text{ kg/yr}$. While core 1.5D fueling yields $f_{\mathrm{burn,core}} = 5.03\%$, incorporating a pellet fueling efficiency $\eta_{\mathrm{fuel}} = 0.54$ (edge/SOL losses) gives a plant-level single-pass burn-up $f_{\mathrm{burn}} = 2.74\%$ (versus $1.50\%$ unpolarized 50/50). Including the dissolved divertor lithium-loop inventory ($I_{\mathrm{Li}} = 0.15\text{ kg}$ at $T_{\mathrm{Li}} \le 480^\circ\text{C}$) alongside startup inventory $I_0 = 0.65\text{ kg}$, the minimum self-sufficient breeding ratio~\cite{abdou2021} is
+\begin{equation}
+\Lambda_{\mathrm{TBR,min}} = 1 + \frac{\lambda_T (I_0 + I_{\mathrm{Li}})}{\dot{m}_{\mathrm{burn}}} + \left(\frac{1 - f_{\mathrm{burn}}}{f_{\mathrm{burn}}}\right)(1 - \eta_{\mathrm{exh}}) + \epsilon_{\mathrm{breed}}.
+\label{eq:tbr}
+\end{equation}
+At $\epsilon_{\mathrm{breed}} = 1.0\%$ and $\eta_{\mathrm{exh}} = 99.70\%$, $\Lambda_{\mathrm{TBR,min}}$ drops from $1.212$ to $1.119$, entering the achievable 3D enriched-blanket envelope $[1.11, 1.16]$ (Fig.~\ref{fig:sens}b), though sensitivity to exhaust losses remains steep ($\partial\Lambda_{\mathrm{TBR,min}}/\partial\eta_{\mathrm{exh}} = -35.5$).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{fig3_popcon_operational_space.png}
+\caption{POPCON operational space showing the thermally stable commercial viability window ($Q_{\mathrm{eng}} \ge 2.5$, $\partial P_{\mathrm{net}}/\partial T > 0$) below Troyon ($\beta_N = 2.8$) and Greenwald ($f_G = 0.65$) limits.}
+\label{fig:popcon}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig4_sensitivity_tbr_qeng.png}
+\caption{(a) Sensitivity of $Q_{\mathrm{eng}}$ to core depolarization $P_{\mathrm{eff}}$ under self-consistent $P_{\mathrm{aux}}(P_{\mathrm{eff}})$ closure. (b) Minimum self-sufficient $\Lambda_{\mathrm{TBR,min}}$ at $P_{\mathrm{fus}} = 290.7\text{ MW}$ including $I_{\mathrm{Li}} = 0.15\text{ kg}$.}
+\label{fig:sens}
+\end{figure}
+
+\section{Model Limitations and 3D Validation Roadmap}
+Because this work employs a 0D/1.5D prescribed-transport and cold-plasma Stix framework, four critical physics and engineering questions must be verified with higher-fidelity tools before plant design commitment:
+\begin{enumerate}
+\item \textbf{3D full-wave ICRF absorption and mode conversion:} Full-wave codes (TORIC/AORSA) must verify single-pass damping at $114.3\text{ MHz}$ ($2\Omega_T$ + $1\%$ $^3\mathrm{He}$), check for ion--ion hybrid mode conversion, and quantify residual RF power reaching the HFS $1\Omega_D$ layer at $R = 1.385\text{ m}$.
+\item \textbf{Self-consistent turbulent transport and pellet ablation:} Gyrokinetic/integrated transport solvers (TGLF/ASTRA/TRANSP) should replace prescribed $D(\rho), V(\rho)$ profiles and couple with experimental tests of polarized HFS pellet survival during ablation~\cite{baylor2023}.
+\item \textbf{Whole-vessel low recycling and lithium tritium retention:} Achieving an effective $R_{\mathrm{rec}} = 0.30$ requires maintaining unsaturated liquid-lithium surfaces below $480^\circ\text{C}$ while validating continuous V/Nb permeator extraction at $\eta_{\mathrm{exh}} \ge 99.70\%$ and $I_{\mathrm{Li}} \le 0.15\text{ kg}$.
+\item \textbf{3D Monte Carlo neutronics and magnet diagnostics:} Full 3D neutronics (OpenMC) with realistic port cutouts must confirm $\Lambda_{\mathrm{TBR,3D}} \ge 1.12$ and $P_{\mathrm{nuc,20K}} \le 20\text{ kW}$. As a complementary engineering diagnostic for slow REBCO quench propagation, shielded NV-diamond vector gradiometry ($\eta_B = 10\text{ nT}/\sqrt{\text{Hz}}$~\cite{barry2020}, $N = 16$ channels, $\tau_{\mathrm{int}} = 15\text{ ms} \Rightarrow \sigma_B = 20.4\text{ nT}$, $\mathrm{SNR} = 4.9$ at $\Delta B = 100\text{ nT}$) merits dedicated cryogenic testing.
+\end{enumerate}
+
+\section*{Acknowledgments}
+The author acknowledges the assistance of AI-based computational and editorial tools (Gemini) in structuring the Python verification scripts, sensitivity sweeps, and manuscript formatting. All physical assumptions, system architecture choices, and scientific responsibility remain solely those of the author. The complete simulation code (\texttt{hts\_spin\_tokamak\_sim.py}) is openly available alongside this manuscript.
+
+\begin{thebibliography}{10}
+\bibitem{bosch1992} H.-S. Bosch and G. M. Hale, \textit{Nucl. Fusion} \textbf{32}, 611 (1992).
+\bibitem{creely2020} A. J. Creely \textit{et al.}, \textit{J. Plasma Phys.} \textbf{86}, 865860502 (2020).
+\bibitem{sorbom2015} B. N. Sorbom \textit{et al.}, \textit{Fusion Eng. Des.} \textbf{100}, 378 (2015).
+\bibitem{kulsrud1982} R. M. Kulsrud, H. P. Furth, E. J. Valeo, and M. Goldhaber, \textit{Phys. Rev. Lett.} \textbf{49}, 1248 (1982).
+\bibitem{baylor2023} L. R. Baylor \textit{et al.}, \textit{Nucl. Fusion} \textbf{63}, 076009 (2023).
+\bibitem{froissart1960} M. Froissart and R. Stora, \textit{Nucl. Instrum. Methods} \textbf{7}, 297 (1960).
+\bibitem{majeski2006} R. Majeski \textit{et al.}, \textit{Phys. Rev. Lett.} \textbf{97}, 075002 (2006).
+\bibitem{mirnov2006} S. V. Mirnov \textit{et al.}, \textit{Plasma Phys. Control. Fusion} \textbf{48}, 821 (2006).
+\bibitem{abdou2021} M. Abdou \textit{et al.}, \textit{Nucl. Fusion} \textbf{61}, 013001 (2021).
+\bibitem{barry2020} J. F. Barry \textit{et al.}, \textit{Rev. Mod. Phys.} \textbf{92}, 015004 (2020).
+\end{thebibliography}
+\end{document}

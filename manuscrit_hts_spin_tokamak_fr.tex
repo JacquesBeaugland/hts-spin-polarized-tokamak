@@ -1,0 +1,109 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\renewcommand{\abstractname}{R\'esum\'e}
+\renewcommand{\refname}{R\'ef\'erences}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Tableau}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\geometry{margin=2.0cm}
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, citecolor=blue!60!black, urlcolor=blue!60!black}
+
+\title{\textbf{Fenêtres spectrales ICRF sans dépolarisation, transport radial 1,5D et espace opérationnel POPCON d'un tokamak compact HTS à combustible D--T polarisé en spin sous-st\oe{}chiométrique en tritium}}
+\author{Arnaud Mercier\\
+\small Chercheur indépendant, Nantes, France}
+\date{Décembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+L'extrapolation en régime électrogène stationnaire des tokamaks compacts à supraconducteurs HTS REBCO (géométrie classe SPARC : $R_0 = 1,85\text{ m}$, $a = 0,57\text{ m}$, $\kappa = 1,75$) se heurte à trois verrous couplés : contrainte mécanique et charge cryogénique neutronique à $20\text{ K}$ pour $B_0 > 12\text{ T}$, plafond de régénération 3D du tritium ($\Lambda_{\mathrm{TBR,3D}} \in [1,11 ; 1,16]$ avec $15\text{--}25\%$ de ports) face aux exigences du cycle 50/50 non polarisé ($\Lambda_{\mathrm{TBR,min}} > 1,21$), et risque de dépolarisation nucléaire par les ondes ICRF. Nous présentons une modélisation couplée 0D/1,5D associant un combustible D--T vectoriellement polarisé pauvre en tritium ($x_T = 0,27$, $P_{\mathrm{inj}} = 0,92$) à un divertor au lithium liquide à bas recyclage ($R_{\mathrm{rec}} = 0,30$). Premièrement, les fréquences de Larmor CODATA ($6,5359\text{ MHz/T}$ pour D, $45,4148\text{ MHz/T}$ pour T) dégagent une fenêtre sans résonance de spin $f_{\mathrm{RF}} \in (106,0 ; 389,5)\text{ MHz}$ sur toute la section à $B_0 = 11,22\text{ T}$. Pour une borne supérieure de champ proche $B_{1,+} = 0,55\text{ mT}$, le chauffage fondamental $1\Omega_D$ ($85,6\text{ MHz}$) dépolarise le c\oe{}ur en $\tau_{\mathrm{res},D} = 0,21\text{ s}$ ($0,18\,\tau_p^*$), tandis que le chauffage $^3\mathrm{He}$ / $2\Omega_T$ à $114,3\text{ MHz}$ garantit $\tau_{\mathrm{safe},D} \ge 49,3\text{ s}$ ($43\,\tau_p^*$, et $\sim 5,4\times 10^3\text{ s}$ sous élargissement collisionnel pur $\nu_{ii,D} = 316,0\text{ s}^{-1}$) et $\tau_{\mathrm{safe},T} = 141,3\text{ s}$. Deuxièmement, la résolution cylindrique exacte 1,5D à $\langle n_e \rangle = 4,50\times 10^{20}\text{ m}^{-3}$ ($f_G = 0,55$, $\langle T \rangle = 8,4\text{ keV}$, $T_e = T_i$) prouve que le lithium liquide ($R_{\mathrm{rec}} = 0,30$) préserve $\langle\mathcal{F}_{\mathrm{spin}}\rangle_{\mathrm{1.5D}} = 1,251\times$ ($P_{\mathrm{eff}} = 70,9\%$, contre $1,043\times$ pour le tungstène). Troisièmement, l'analyse POPCON identifie un point en mode H thermiquement stable ($\partial P_{\mathrm{net}}/\partial T = +9,68\text{ MW/keV} > 0$, $P_{\mathrm{trans}}/P_{\mathrm{LH}} = 1,81$, $\beta_N = 1,81 < 2,8$, $q_* = 2,38$) délivrant $P_{\mathrm{fus}} = 290,7\text{ MW}$, $P_{\mathrm{aux}} = 24,9\text{ MW}$, $Q_{\mathrm{plasma}} = 11,7$ et $Q_{\mathrm{eng}} = 2,76$, tout en abaissant $\Lambda_{\mathrm{TBR,min}}$ de $1,212$ à $1,119$. Les limites du modèle et la feuille de route 3D sont détaillées.
+\end{abstract}
+
+\section{Introduction et formulation du problème couplé}
+La densité de puissance de fusion évolue selon $p_{\mathrm{fus}} \propto \beta^2 B_0^4$ entre $8$ et $15\text{ keV}$~\cite{bosch1992}, permettant aux aimants HTS REBCO (classe SPARC : $R_0 = 1,85\text{ m}$, $a = 0,57\text{ m}$, $\kappa = 1,75$~\cite{creely2020}) de réduire le volume plasma d'un facteur $\sim 40$~\cite{sorbom2015}. Le passage d'un démonstrateur pulsé ($\sim 140\text{ MW}$) à un réacteur stationnaire ($\sim 290\text{ MW}$) impose toutefois de lever simultanément : (1) la pression magnétique ($59,2\text{ MPa}$ à $12,2\text{ T}$) et le pompage cryogénique à $20\text{ K}$ ($45\text{--}70\text{ W}_{\mathrm{elec}}/\text{W}_{\mathrm{th}}$) ; (2) le plafond 3D de régénération du tritium ($\Lambda_{\mathrm{TBR,3D}} \in [1,11 ; 1,16]$~\cite{sorbom2015,abdou2021}) ; et (3) la préservation de l'alignement vectoriel des spins nucléaires ($\mathcal{F}_{\mathrm{spin}} = 1 + \frac{1}{2}P_D P_T \le 1,50$, $P_{zz} = 0$~\cite{kulsrud1982,baylor2023}) sous chauffage ICRF et recyclage de paroi.
+
+\begin{table}[ht]
+\centering
+\caption{Comparaison entre la référence pulsée classe SPARC~\cite{creely2020} et le point stationnaire polarisé pauvre en tritium.}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Paramètre de conception & Symbole & Base SPARC & Régime proposé & Gain / Impact physique \\
+\midrule
+Géométrie toroïdale & $R_0 / a / \kappa$ & $1,85 / 0,57 / 1,75$ & $1,85 / 0,57 / 1,75$ & Volume plasma $V = 20,76\text{ m}^3$ \\
+Champ toroïdal sur axe & $B_0$ & $12,20\text{ T}$ & $11,22\text{ T}$ & Pression mag.\ $-15,4\%$ ($+15\text{ cm}$ blindage) \\
+Fraction isotopique tritium & $x_T$ & $0,50$ ($50\%\text{ T}$) & $0,27$ ($27\%\text{ T}$) & Inventaire $I_0+I_{\mathrm{Li}}$ : $1,50 \to 0,80\text{ kg}$ \\
+Polarisation vectorielle HFS & $P_{\mathrm{inj}}$ & $0,00$ & $0,92$ ($\mathcal{F}_{\mathrm{0D}}=1,423$) & $\langle\mathcal{F}_{\mathrm{spin}}\rangle_{\mathrm{1.5D}}=1,251\times$ ($P_{\mathrm{eff}}=70,9\%$) \\
+Fréquence chauffage ICRF & $f_{\mathrm{RF}}$ & $120\text{ MHz}$ & $114,3\text{ MHz}$ ($^3\mathrm{He}/2\Omega_T$) & $\tau_{\mathrm{safe},D} \ge 49,3\text{ s}$ ($43\,\tau_p^*$) vs.\ $0,21\text{ s}$ \\
+Recyclage paroi / Divertor & $R_{\mathrm{rec}}$ & $0,88$ (Tungstène) & $0,30$ (Lithium CPS) & Préserve la polarisation centrale \\
+Puissance / Gain ingénierie & $P_{\mathrm{fus}} / Q_{\mathrm{eng}}$ & $\sim 140\text{ MW}$ (pulsé) & $290,7\text{ MW}$ / $2,76$ & Densité, pureté \& gain de spin \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Fenêtres spectrales ICRF sans dépolarisation et dynamique de Froissart--Stora}
+Sur le plan médian $R \in [1,28 ; 2,42]\text{ m}$, le champ magnétique toroïdal $B(R)$ couvre $[8,58 ; 16,22]\text{ T}$ à $B_0 = 11,22\text{ T}$. Les fréquences de Larmor $f_L(R) = (g\mu_N/h)B(R)$ délimitent ainsi les bandes interdites de $56,1$ à $106,0\text{ MHz}$ pour D et de $389,5$ à $736,5\text{ MHz}$ pour T. La fenêtre comprise entre $106,0$ et $389,5\text{ MHz}$ est intégralement exempte de résonances de spin (Fig.~\ref{fig:icrf_fr}a). Le chauffage central $2\Omega_T$ / minoritaire $^3\mathrm{He}$ ($1,0\%$) à $114,3\text{ MHz}$ maintient $\Delta f_D \ge 8,3\text{ MHz}$ et $\Delta f_T \ge 275,2\text{ MHz}$, reléguant $1\Omega_D / 1\Omega_{^4\mathrm{He}}$ côté haut champ à $R = 1,385\text{ m}$ ($\rho = 0,816$).
+
+Pour la composante co-rotative ($\Omega_{\mathrm{Rabi}} = \gamma B_{1,+}$), le flux de Poynting ($v_A = 7,70\times 10^6\text{ m/s}$) et la polarisation froide de Stix du plasma majoritaire ($|B_{1,+}/B_{1,-}| = |R/L| = 0,183$, $B_{1,+}/|B_{\mathrm{wave}}| = 0,180$) donnent $B_{1,+} \in [0,21 ; 0,32]\text{ mT}$ dans le c\oe{}ur ($A_{\mathrm{eff}} = 2,5\text{ m}^2$) et jusqu'à $0,55\text{ mT}$ en champ proche d'antenne ($A_{\mathrm{eff}} \approx 0,87\text{ m}^2$), la loi de Faraday réduisant encore $|B_\perp|/|B_z| \approx 0,19$ en champ lointain ($k_\perp = 93,4\text{ m}^{-1}$). À cette borne supérieure $B_{1,+} = 0,55\text{ mT}$, l'intégration de Froissart--Stora~\cite{froissart1960} ($|dR/dt|_{\mathrm{res}} = \omega_b\sqrt{r^2 - x_{\mathrm{res}}^2}$) donne $\tau_{\mathrm{res},D} = 0,21\text{ s}$ ($0,18\,\tau_p^*$) à $85,6\text{ MHz}$, tandis que la relaxation de Redfield à $114,3\text{ MHz}$ (avec $\Gamma_{\mathrm{eff}} = \nu_{ii} + \omega_b$, $\nu_{ii,D} = 316,0\text{ s}^{-1}$ selon NRL/Braginskii, bruit de phase $-120\text{ dBc/Hz}$ et $4^{\mathrm{e}}$ harmonique filtré à $-55\text{ dBc}$) garantit $\tau_{\mathrm{safe},D} \ge 49,3\text{ s}$ ($43\,\tau_p^*$, et $\sim 5,4\times 10^3\text{ s}$ sous élargissement collisionnel pur) et $\tau_{\mathrm{safe},T} = 141,3\text{ s}$ (Fig.~\ref{fig:icrf_fr}b).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig1_icrf_spin_windows.png}
+\caption{(a) Profils radiaux de Larmor et cyclotroniques à $B_0 = 11,22\text{ T}$. (b) Temps de dépolarisation de Froissart--Stora ($85,6\text{ MHz}$) et de Redfield ($114,3\text{ MHz}$) en fonction de $B_{1,+}$.}
+\label{fig:icrf_fr}
+\end{figure}
+
+\section{Transport radial 1,5D exact et espace opérationnel POPCON}
+En coordonnées cylindriques adimensionnées ($\rho = r/a$), la conservation exacte s'écrit $\frac{1}{\rho}\frac{d}{d\rho}(\rho\Gamma) = a\,S(\rho)$ avec $\Gamma = -(D/a)(dn/d\rho) + Vn$, pour des coefficients de mode H $D(\rho) = (0,1385 + 0,2924\,\rho^2)[1 - 0,85\exp(-(\rho - 0,94)^2/0,04^2)]\text{ m}^2/\text{s}$ et $V(\rho) = -0,1385\,\rho(1 - 0,65\,\rho^2)\text{ m/s}$, avec $n_{\mathrm{edge}}/\langle n_e \rangle = 0,670$. Au point unifié ($\langle n_e \rangle = 4,50\times 10^{20}\text{ m}^{-3}$, $f_G = 0,55$, $\langle T \rangle = 8,4\text{ keV}$, $T_i(0) = 13,4\text{ keV}$), le temps d'équipartition électron--ion $\tau_{\mathrm{eq}} = 71,4\text{ ms} \ll \tau_E = 0,45\text{ s}$ assure $T_e = T_i = T$. La quasi-neutralité exacte et $Z_{\mathrm{eff}} = 1,250$ sont assurées par $f_{DT} = 0,94$, $1,0\%$ $^3\mathrm{He}$, $1,0\%$ $^4\mathrm{He}$, $0,29\%$ Li et $0,063\%$ Ar ($\sum Z_j f_j = 1,000$, $W_{\mathrm{th}} = 2,945\,\langle n_e T \rangle V$, $p_{\mathrm{tot}} = 1,964\,\langle n_e T \rangle$). Le divertor lithium liquide ($R_{\mathrm{rec}} = 0,30$~\cite{majeski2006,mirnov2006}) préserve $P_D(0) = 0,741$, $P_T(0) = 0,721$, $\langle\mathcal{F}_{\mathrm{spin}}\rangle_{\mathrm{1.5D}} = 1,251\times$ ($P_{\mathrm{eff}} = 70,9\%$, $\tau_p^* = 1,16\text{ s}$) et $P_{\mathrm{fus}} = 290,7\text{ MW}$, contre $1,043\times$ ($229,2\text{ MW}$) pour le tungstène ($R_{\mathrm{rec}} = 0,88$, Fig.~\ref{fig:15d_fr}). Les facteurs de piquage 1,5D exacts valent $C_{\mathrm{prof}} = 1,575$ (fusion) et $C_{\mathrm{brem}} = 1,072$ (Bremsstrahlung, $P_{\mathrm{brem}} = 8,73\text{ MW}$).
+
+Le bilan POPCON ($\tau_E = 0,45\text{ s}$, $\tau_E^{\mathrm{IPB98}} = 0,50\text{ s}$, $q_* = 2,38$, $\beta = 2,37\%$, $\beta_N = 1,81 < 2,8$, $P_{\mathrm{trans}} = 74,35\text{ MW} > P_{\mathrm{LH}} = 41,1\text{ MW}$, charge neutronique $\Gamma_n = 3,92\text{ MW/m}^2$, $f_{\mathrm{aux}} = 0,040$ incluant $1,20\text{ MW}_{\mathrm{elec}}$ de pompage à $20\text{ K}$) donne $P_{\mathrm{aux}} = 24,9\text{ MW}$, $Q_{\mathrm{plasma}} = 11,7$ et $Q_{\mathrm{eng}} = 2,76$ en régime thermiquement stable ($\partial P_{\mathrm{net}}/\partial T = +9,68\text{ MW/keV} > 0$, Fig.~\ref{fig:popcon_fr}). Sous fermeture $P_{\mathrm{aux}}(P_{\mathrm{eff}}) = P_{\mathrm{loss}} - P_\alpha$, on obtient $Q_{\mathrm{eng}}(0) = 1,75$, et $Q_{\mathrm{eng}} \ge 2,5$ requiert $P_{\mathrm{eff}} \ge 63,0\%$ (marge de $7,9$ points sous $70,9\%$). Avec une efficacité d'alimentation par glaçons $\eta_{\mathrm{fuel}} = 0,54$ appliquée à la combustion c\oe{}ur ($f_{\mathrm{burn,core}} = 5,03\%$), le taux par passage vaut $f_{\mathrm{burn}} = 2,74\%$ ($\dot{m}_{\mathrm{burn}} = 16,30\text{ kg/an}$, $I_0 + I_{\mathrm{Li}} = 0,80\text{ kg}$), abaissant $\Lambda_{\mathrm{TBR,min}}$~\cite{abdou2021} de $1,212$ à $1,119$ pour $\eta_{\mathrm{exh}} = 99,70\%$ (Fig.~\ref{fig:sens_fr}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig2_15d_polarization_profiles.png}
+\caption{Profils radiaux 1,5D de polarisation vectorielle et impact du recyclage de paroi $R_{\mathrm{rec}}$.}
+\label{fig:15d_fr}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{fig3_popcon_operational_space.png}
+\caption{Espace opérationnel POPCON ($P_{\mathrm{fus}} = 290,7\text{ MW}$, $Q_{\mathrm{eng}} = 2,76$, $\partial P_{\mathrm{net}}/\partial T > 0$).}
+\label{fig:popcon_fr}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig4_sensitivity_tbr_qeng.png}
+\caption{(a) Sensibilité de $Q_{\mathrm{eng}}$ à $P_{\mathrm{eff}}$. (b) Seuil minimal $\Lambda_{\mathrm{TBR,min}}$ à $P_{\mathrm{fus}} = 290,7\text{ MW}$.}
+\label{fig:sens_fr}
+\end{figure}
+
+\section{Limites du modèle et feuille de route de validation 3D}
+Quatre validations multiphysiques 3D demeurent indispensables avant toute extrapolation industrielle : (1) calcul d'ondes complètes 3D (TORIC/AORSA) pour vérifier l'absorption en simple passage à $114,3\text{ MHz}$ et l'absence de conversion de mode parasite vers la couche $1\Omega_D$ ($R = 1,385\text{ m}$) ; (2) remplacement des profils prescrits $D(\rho), V(\rho)$ par un solveur gyrocinétique auto-cohérent (TGLF/ASTRA/TRANSP) couplé aux tests expérimentaux d'ablation de glaçons polarisés~\cite{baylor2023} ; (3) démonstration en régime continu du bas recyclage $R_{\mathrm{rec}} = 0,30$ sous $480^\circ\text{C}$ et de l'extraction V/Nb à $\eta_{\mathrm{exh}} \ge 99,70\%$ ($I_{\mathrm{Li}} \le 0,15\text{ kg}$) ; et (4) neutronique Monte Carlo 3D (OpenMC) confirmant $\Lambda_{\mathrm{TBR,3D}} \ge 1,12$ et $P_{\mathrm{nuc,20K}} \le 20\text{ kW}$ (la gradiométrie NV-diamant~\cite{barry2020}, $\sigma_B = 20,4\text{ nT}$ sur $15\text{ ms}$, constituant une piste complémentaire de diagnostic anti-\textit{quench} HTS).
+
+\section*{Remerciements}
+L'auteur remercie l'assistance d'outils de modélisation et d'édition par intelligence artificielle (Gemini) pour la structuration des scripts de vérification numérique en Python, les analyses de sensibilité et la mise en forme du manuscrit. L'ensemble des hypothèses physiques, choix d'architecture et la responsabilité scientifique demeurent exclusivement ceux de l'auteur. Le code source (\texttt{hts\_spin\_tokamak\_sim.py}) est mis à disposition en libre accès.
+
+\begin{thebibliography}{10}
+\bibitem{bosch1992} H.-S. Bosch et G. M. Hale, \textit{Nucl. Fusion} \textbf{32}, 611 (1992).
+\bibitem{creely2020} A. J. Creely \textit{et al.}, \textit{J. Plasma Phys.} \textbf{86}, 865860502 (2020).
+\bibitem{sorbom2015} B. N. Sorbom \textit{et al.}, \textit{Fusion Eng. Des.} \textbf{100}, 378 (2015).
+\bibitem{kulsrud1982} R. M. Kulsrud, H. P. Furth, E. J. Valeo et M. Goldhaber, \textit{Phys. Rev. Lett.} \textbf{49}, 1248 (1982).
+\bibitem{baylor2023} L. R. Baylor \textit{et al.}, \textit{Nucl. Fusion} \textbf{63}, 076009 (2023).
+\bibitem{froissart1960} M. Froissart et R. Stora, \textit{Nucl. Instrum. Methods} \textbf{7}, 297 (1960).
+\bibitem{majeski2006} R. Majeski \textit{et al.}, \textit{Phys. Rev. Lett.} \textbf{97}, 075002 (2006).
+\bibitem{mirnov2006} S. V. Mirnov \textit{et al.}, \textit{Plasma Phys. Control. Fusion} \textbf{48}, 821 (2006).
+\bibitem{abdou2021} M. Abdou \textit{et al.}, \textit{Nucl. Fusion} \textbf{61}, 013001 (2021).
+\bibitem{barry2020} J. F. Barry \textit{et al.}, \textit{Rev. Mod. Phys.} \textbf{92}, 015004 (2020).
+\end{thebibliography}
+\end{document}
